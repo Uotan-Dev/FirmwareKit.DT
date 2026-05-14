@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="src/FirmwareKit.DT/FirmwareKit.DT.csproj" />
+  <Project Path="src/FirmwareKit.DTOverlay/FirmwareKit.DTOverlay.csproj" />
+  <Project Path="src/FirmwareKit.DT.Cli/FirmwareKit.DT.Cli.csproj" />
+  <Project Path="src/FirmwareKit.DT.Gui/FirmwareKit.DT.Gui.csproj" />
+  <Project Path="tests/FirmwareKit.DT.Tests/FirmwareKit.DT.Tests.csproj" />
+  <Project Path="tests/FirmwareKit.DTOverlay.Tests/FirmwareKit.DTOverlay.Tests.csproj" />
+</Solution>

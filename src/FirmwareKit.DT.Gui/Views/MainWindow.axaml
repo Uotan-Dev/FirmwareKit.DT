@@ -1,0 +1,183 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:FirmwareKit.DT.Gui.ViewModels"
+        xmlns:v="using:FirmwareKit.DT.Gui.Views"
+        x:Class="FirmwareKit.DT.Gui.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="FirmwareKit Device Tree Editor"
+        Width="1400" Height="900"
+        MinWidth="1000" MinHeight="600"
+        Background="#1E1E2E"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="#45475A"/>
+            <Setter Property="Foreground" Value="#CDD6F4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+        <Style Selector="Button:pointerover">
+            <Setter Property="Background" Value="#585B70"/>
+        </Style>
+        <Style Selector="Button:pressed">
+            <Setter Property="Background" Value="#313244"/>
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#313244"/>
+            <Setter Property="Foreground" Value="#CDD6F4"/>
+            <Setter Property="BorderBrush" Value="#45475A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="CaretBrush" Value="#89B4FA"/>
+        </Style>
+        <Style Selector="TabControl">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="TabItem">
+            <Setter Property="Background" Value="#313244"/>
+            <Setter Property="Foreground" Value="#A6ADC8"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style Selector="TabItem:selected">
+            <Setter Property="Background" Value="#1E1E2E"/>
+            <Setter Property="Foreground" Value="#89B4FA"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style Selector="TabItem:pointerover">
+            <Setter Property="Background" Value="#45475A"/>
+        </Style>
+        <Style Selector="ListBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#CDD6F4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="ListBoxItem">
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+        <Style Selector="ListBoxItem:selected">
+            <Setter Property="Background" Value="#45475A"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Border Grid.Row="0" Padding="8,6" Background="#181825"
+                BorderBrush="#313244" BorderThickness="0,0,0,1">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" Spacing="6" DockPanel.Dock="Left">
+                    <Button Command="{Binding OpenFileCommand}" ToolTip.Tip="Open File (Ctrl+O)">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <TextBlock Text="📂" FontSize="13"/>
+                            <TextBlock Text="Open"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding SaveFileCommand}" ToolTip.Tip="Save (Ctrl+S)">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <TextBlock Text="💾" FontSize="13"/>
+                            <TextBlock Text="Save"/>
+                        </StackPanel>
+                    </Button>
+                    <Separator Width="1" Background="#313244" Margin="8,2"/>
+                    <Button Command="{Binding UndoCommand}" ToolTip.Tip="Undo (Ctrl+Z)" IsEnabled="{Binding CanUndo}">
+                        <TextBlock Text="↩" FontSize="14"/>
+                    </Button>
+                    <Button Command="{Binding RedoCommand}" ToolTip.Tip="Redo (Ctrl+Shift+Z)" IsEnabled="{Binding CanRedo}">
+                        <TextBlock Text="↪" FontSize="14"/>
+                    </Button>
+                    <Separator Width="1" Background="#313244" Margin="8,2"/>
+                    <Button Command="{Binding Editor.AddNodeCommand}" ToolTip.Tip="Add Node">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <TextBlock Text="➕" FontSize="13"/>
+                            <TextBlock Text="Add Node"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding Editor.DeleteSelectedCommand}" ToolTip.Tip="Delete Selected (Del)">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <TextBlock Text="🗑" FontSize="13"/>
+                            <TextBlock Text="Delete"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding StatusText}"
+                           VerticalAlignment="Center" Margin="12,0,0,0"
+                           Foreground="#A6ADC8" FontSize="12" TextWrapping="NoWrap"/>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,300">
+            <Grid Grid.Column="0" RowDefinitions="*,Auto">
+                <Border Grid.Row="0" Background="#1E1E2E" Padding="0">
+                    <ContentControl Content="{Binding Editor}"/>
+                </Border>
+
+                <Border Grid.Row="1" Background="#181825" Padding="8,4"
+                        BorderBrush="#313244" BorderThickness="0,1,0,0">
+                    <DockPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Right">
+                            <TextBlock Foreground="#A6ADC8" FontSize="11"
+                                       Text="{Binding Editor.DrawingCanvas.Nodes.Count, StringFormat='Nodes: {0}'}"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Foreground="#A6ADC8" FontSize="11"
+                                       Text="{Binding Editor.DrawingCanvas.Connectors.Count, StringFormat='Connections: {0}'}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <Grid Grid.Column="1" RowDefinitions="*,*">
+                <Border Grid.Row="0" Background="#181825"
+                        BorderBrush="#313244" BorderThickness="1,0,0,0">
+                    <v:PropertyPanelView DataContext="{Binding PropertyPanel}"/>
+                </Border>
+                <Border Grid.Row="1" Background="#181825"
+                        BorderBrush="#313244" BorderThickness="1,1,0,0">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="12,8">
+                            <Border Background="#F38BA8" CornerRadius="2" Padding="6,2">
+                                <TextBlock Text="{Binding Errors.Count, StringFormat='✗ {0}'}"
+                                           FontSize="11" Foreground="#1E1E2E"/>
+                            </Border>
+                            <Border Background="#F9E2AF" CornerRadius="2" Padding="6,2">
+                                <TextBlock Text="{Binding Warnings.Count, StringFormat='⚠ {0}'}"
+                                           FontSize="11" Foreground="#1E1E2E"/>
+                            </Border>
+                        </StackPanel>
+                        <ScrollViewer>
+                            <ItemsControl ItemsSource="{Binding Errors}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="12,4" BorderBrush="#313244" BorderThickness="0,0,0,1">
+                                            <StackPanel Spacing="2">
+                                                <TextBlock Text="{Binding DisplayText}" Foreground="#F38BA8" FontSize="11" TextWrapping="Wrap"/>
+                                                <TextBlock Text="{Binding Suggestion}" Foreground="#A6E3A1" FontSize="10" TextWrapping="Wrap"
+                                                           IsVisible="{Binding Suggestion, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <Border Grid.Row="2" Padding="8,4" Background="#11111B"
+                BorderBrush="#313244" BorderThickness="0,1,0,0">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding CurrentFilePath}"
+                           FontSize="11" Foreground="#F5C2E7"/>
+                <TextBlock Text="FirmwareKit Device Tree Editor v2.0 — Avalonia + NodeEditorAvalonia"
+                           FontSize="11" Foreground="#585B70"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

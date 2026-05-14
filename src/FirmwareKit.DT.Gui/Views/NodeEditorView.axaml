@@ -1,0 +1,9 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FirmwareKit.DT.Gui.ViewModels"
+             xmlns:controls="using:FirmwareKit.DT.Gui.Controls"
+             x:Class="FirmwareKit.DT.Gui.Views.NodeEditorView"
+             x:DataType="vm:EditorViewModel">
+
+    <controls:NodeEditorCanvas Editor="{Binding}"/>
+</UserControl>
